@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Journey | Sarthak Gore</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+           background-image: url('b1.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* === Top Header Styling === */
+    .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(0, 0, 0, 0.85);
+      border-bottom: 2px solid #ff9800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .top-header .logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: #ff9800;
+      letter-spacing: 2px;
+    
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ff9800;
+      transform: scale(1.1);
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 0;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1e3a8a;
+      font-size: 2em;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    /* 🔹 Main container */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 90%;
+      max-width: 1000px;
+     margin: 137px auto;
+      gap: 60px;
+    }
+
+    /* 🔹 Card container (alternating layout) */
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      background: #ffffffd1;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      width: 100%;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    /* 🔹 Card image */
+    .card img {
+      width: 45%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    /* 🔹 Card text content */
+    .card-content {
+      width: 55%;
+      padding: 30px;
+    }
+
+    .card-content h3 {
+      color: #1e3a8a;
+      margin-bottom: 10px;
+      font-size: 1.4em;
+    }
+
+    .card-content p {
+      color: #444;
+      line-height: 1.6;
+      font-size: 0.95em;
+    }
+
+    /* 🔹 Alternate card direction */
+    .card:nth-child(even) {
+      flex-direction: row-reverse;
+      background: #f0f4ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #e0e7ff;
+      font-size: 0.95em;
+      color: #1e3a8a;
+      margin-top: 60px;
+      border-top: 1px solid #c7d2fe;
+    }
+
+    footer a {
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        flex-direction: column !important;
+      }
+      .card img, .card-content {
+        width: 100%;
+      }
+      .card img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="logo">Sarthak Gore</div>
+
+    <nav class="nav-links">
+      <a href="new.html">Home</a>
+      <a href="Acedemics.html">Academics</a>
+      <a href="art.html">Art</a>
+      <a href="project.html">Projects</a>
+      <a href="t1.html">Travel</a>
+      <a href="sports.html">Sports</a>
+    </nav>
+  </header>
+
+
+  <div class="timeline">
+    <!-- 🏫 SSC -->
+    <div class="card">
+      <img src="pr.jpg" alt="SSC">
+      <div class="card-content">
+        <h3>SSC – Pravara High School, Kolhar (2019)</h3>
+        <p>Completed Maharashtra State Board SSC with <b>86.80%</b>. Built a strong foundation in Mathematics and Science, setting the base for a technical career.</p>
+      </div>
+    </div>
+
+    <!-- 🧮 Diploma -->
+    <div class="card">
+      <img src="am.jpg" alt="Diploma">
+      <div class="card-content">
+        <h3>Diploma – Amrutvahini Polytechnic, Sangamner (2022)</h3>
+        <p>Graduated with <b>85.49%</b> in Computer Engineering. Learned C, C++, Java, and database systems. Strengthened logic-building and project development skills.</p>
+      </div>
+    </div>
+
+    <!-- 💻 BE -->
+    <div class="card">
+      <img src="SPPU.jpg" alt="BE">
+      <div class="card-content">
+        <h3>B.E. – PK Technical Campus, Pune (2025)</h3>
+        <p>Pursuing a degree in Computer Engineering with a <b>7.90 CGPA</b>.  
+        Developed major projects like <b>Placement Prediction System</b> (ML + Flask) and <b>Alumni Management App</b> (Android + Firebase).</p>
+      </div>
+    </div>
+
+    <!-- 🎯 GATE -->
+    <div class="card">
+      <img src="g.jpg" alt="GATE">
+      <div class="card-content">
+        <h3>GATE 2025 – Computer Science</h3>
+        <p>Scored <b>385 Marks</b> and <b>Qualified</b> with a cutoff of <b>32</b> under <b>UNe, Maharashtra</b> region. Demonstrated analytical thinking and technical depth.</p>
+      </div>
+    </div>
+
+    <!-- ☕ CDAC -->
+    <div class="card">
+      <img src="c.png" alt="CDAC">
+      <div class="card-content">
+        <h3>CDAC – Java Full Stack Development</h3>
+        <p>Currently pursuing a CDAC course focused on <b>Java, Spring Boot, React, and MySQL</b> to enhance backend and frontend development skills.</p>
+      </div>
+    </div>
+
+    <!-- 🚀 Future Goals -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Future">
+      <div class="card-content">
+        <h3>Future Goals</h3>
+        <p>Aspiring to work in a growth-oriented MNC as a full-stack developer, continuously learning emerging technologies like AI and cloud computing to contribute meaningfully to innovation.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    📧 <a href="mailto:sarthakgore1008@gmail.com">sarthakgore1008@gmail.com</a> |
+    📞 +91-9307090318 |
+    🔗 <a href="https://www.linkedin.com/in/sarthakgore72" target="_blank">LinkedIn</a> |
+    💻 <a href="https://github.com/sarth72" target="_blank">GitHub</a>
+  </footer>
+</body>
+</html>

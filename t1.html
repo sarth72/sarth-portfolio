@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Spots - Collage View</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+         background-image: url('b1.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+    }
+       .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(0, 0, 0, 0.85);
+      border-bottom: 2px solid #ff9800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .top-header .logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: #ff9800;
+      letter-spacing: 2px;
+    
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ff9800;
+      transform: scale(1.1);
+    }
+
+    /* 🌍 Main container */
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      margin-top: 127px;
+      margin-bottom: 127px;
+      align-items: center;
+      padding: 30px;
+    }
+
+    /* 🗺️ Each spot section */
+    .map {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+      width: 80%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      transition: transform 0.3s ease;
+      position: relative;
+      background-color: #ffffff00;
+    }
+
+    .map:hover {
+      transform: scale(1.02);
+    }
+
+    /* 🖼️ Image styling */
+    .map .n1,
+    .map .n2 {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .map img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .map .n1 img {
+      height: 350px;
+    }
+
+    .map .n2 img {
+      height: 350px;
+    }
+
+    /* 🏷️ Caption — fixed per image, no overlap */
+    .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+      opacity: 0;
+      font-size: 16px;
+      transition: opacity 0.4s ease;
+    }
+
+    /* ✅ Only show caption when hovering the image */
+    .n1:hover .caption,
+    .n2:hover .caption {
+      opacity: 1;
+    }
+
+    /* Zoom and overlay on hover */
+    .map .n1:hover img,
+    .map .n2:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.8);
+    }
+
+    /* 🎞️ Popup collage modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      max-width: 90%;
+      animation: zoomIn 0.4s ease;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .modal-content img:hover {
+      transform: scale(1.05);
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 28px;
+      color: white;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+      margin-top:137px ;
+      color: #243b6b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+    <header class="top-header">
+    <div class="logo">Sarthak Gore</div>
+
+    <nav class="nav-links">
+      <a href="new.html">Home</a>
+      <a href="Acedemics.html">Academics</a>
+      <a href="art.html">Art</a>
+      <a href="project.html">Projects</a>
+      <a href="t1.html">Travel</a>
+      <a href="sports.html">Sports</a>
+    </nav>
+  </header>
+  
+
+
+  <main>
+    <div class="container">
+      <!-- 🏞️ Location Section -->
+      <div class="map naneghat">
+        <!-- Map Image -->
+        <div class="n1" onclick="window.open('https://www.google.com/maps/place/Naneghat/')">
+          <img src="naneghat.png" alt="Naneghat Map">
+          <div class="caption">📍 View on Google Map</div>
+        </div>
+
+        <!-- Gallery Image -->
+        <div class="n2" onclick="openGallery('naneghat')">
+          <img src="nane/IMG_20240804_122151.jpg" alt="Naneghat View">
+          <div class="caption">🖼️ Open Gallery</div>
+        </div>
+      </div>
+
+       <div class="map naneghat">
+        <!-- Gallery Image -->
+        <div class="n2" onclick="openGallery('Bandadara')">
+          <img src="band.jpeg" alt="Bandadara View">
+          <div class="caption">🖼️ Open Gallery</div>
+        </div>
+        
+        <!-- Map Image -->
+        <div class="n1" onclick="window.open('https://www.google.com/maps/place/Bhandardara,+Maharashtra+422604/@19.5353659,73.754628,14.03z/data=!4m6!3m5!1s0x3bdd74297adc17bd:0x4cb5696a877c3961!8m2!3d19.5375291!4d73.7694815!16zL20vMGJfMnlf?entry=ttu&g_ep=EgoyMDI1MTAyNy4wIKXMDSoASAFQAw%3D%3D')">
+          <img src="ba.png" alt="Bandadara Map">
+          <div class="caption">📍 View on Google Map</div>
+        </div>
+
+        
+      </div>
+
+       <div class="map naneghat">
+        <!-- Map Image -->
+        <div class="n1" onclick="window.open('https://www.google.com/maps/place/Naneghat/')">
+          <img src="naneghat.png" alt="Naneghat Map">
+          <div class="caption">📍 View on Google Map</div>
+        </div>
+
+        <!-- Gallery Image -->
+        <div class="n2" onclick="openGallery('naneghat')">
+          <img src="pass.jpg" alt="Naneghat View">
+          <div class="caption">🖼️ Open Gallery</div>
+        </div>
+      </div>
+
+       <div class="map naneghat">
+
+         <!-- Gallery Image -->
+        <div class="n2" onclick="openGallery('naneghat')">
+          <img src="pass.jpg" alt="Naneghat View">
+          <div class="caption">🖼️ Open Gallery</div>
+        </div>
+
+        <!-- Map Image -->
+        <div class="n1" onclick="window.open('https://www.google.com/maps/place/Naneghat/')">
+          <img src="naneghat.png" alt="Naneghat Map">
+          <div class="caption">📍 View on Google Map</div>
+        </div>
+
+       
+      </div>
+
+       <div class="map naneghat">
+        <!-- Map Image -->
+        <div class="n1" onclick="window.open('https://www.google.com/maps/place/Naneghat/')">
+          <img src="naneghat.png" alt="Naneghat Map">
+          <div class="caption">📍 View on Google Map</div>
+        </div>
+
+        <!-- Gallery Image -->
+        <div class="n2" onclick="openGallery('naneghat')">
+          <img src="pass.jpg" alt="Naneghat View">
+          <div class="caption">🖼️ Open Gallery</div>
+        </div>
+      </div>
+
+       <div class="map naneghat">
+         <!-- Gallery Image -->
+        <div class="n2" onclick="openGallery('na')">
+          <img src="pass.jpg" alt="Naneghat View">
+          <div class="caption">🖼️ Open Gallery</div>
+        </div>
+
+        <!-- Map Image -->
+        <div class="n1" onclick="window.open('https://www.google.com/maps/place/Naneghat/')">
+          <img src="naneghat.png" alt="Naneghat Map">
+          <div class="caption">📍 View on Google Map</div>
+        </div>
+
+       
+      </div>
+    </div>
+  </main>
+
+  <!-- 🖼️ Modal Gallery -->
+  <div class="modal" id="galleryModal">
+    <span class="close" onclick="closeGallery()">&times;</span>
+    <div class="modal-content" id="galleryImages"></div>
+  </div>
+
+  <script>
+    // 🖼️ Image sets for different spots
+    const galleryImages = {
+      naneghat: [
+        "nane/1722754048514.jpg",
+        "nane/1722754101063.jpg",
+        "nane/1722756349275-01.jpeg",
+        "nane/1723721417198-01.jpeg",
+        "nane/IMG_20240804_122018.jpg","nane/IMG_20240804_122151.jpg",
+        "nane/IMG_20241017_100447.jpg",
+        "nane/IMG20240803134504.jpg"
+      ],
+      Bandadara: [
+        "1753294223600-01.jpeg",
+        "1753294192371-01.jpeg",
+        "1753294569230-01.jpeg",
+        "1753294637048-01.jpeg",
+        "1753294673440-01.jpeg",
+        "1753294793640-01.jpeg",
+        "1753295017040-01.jpeg"
+      ]
+    };
+
+    function openGallery(spot) {
+      const modal = document.getElementById("galleryModal");
+      const gallery = document.getElementById("galleryImages");
+      gallery.innerHTML = ""; // clear previous images
+      galleryImages[spot].forEach(img => {
+        const imageElement = document.createElement("img");
+        imageElement.src = img;
+        gallery.appendChild(imageElement);
+      });
+      modal.classList.add("active");
+    }
+
+    function closeGallery() {
+      document.getElementById("galleryModal").classList.remove("active");
+    }
+  </script>
+</body>
+</html>

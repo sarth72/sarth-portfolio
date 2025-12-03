@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>SARTH Interactive Expansion</title>
+
+  <style>
+    /* === GLOBAL SETUP === */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      background-image:url('backgrou4.jpg');
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      overflow:hidden;
+
+      animation:fadeIn 1s ease-in-out;
+    }
+
+    /* FLOATING BACKGROUND EFFECT */
+    body::before {
+      content:"";
+      position:fixed;
+      width:200%;
+      height:200%;
+      top:-50%;
+      left:-50%;
+          background: radial-gradient(circle, rgb(3 210 255 / 44%) 10%, #f7f1f100 70%);
+      animation:floatBG 12s infinite linear;
+      z-index:-2;
+    }
+
+    /* === Floating & Fade Animations === */
+    @keyframes floatBG{
+      0%{transform:translate(-20%,-20%) rotate(0deg);}
+      100%{transform:translate(20%,20%) rotate(360deg);}
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;} to{opacity:1;}
+    }
+
+    @keyframes popIn{
+      from{opacity:0; transform:scale(.85);}
+      to{opacity:1; transform:scale(1);}
+    }
+
+    @keyframes bob{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-12px);}
+    }
+
+    /* === LETTER CONTAINER === */
+    .container{
+      display:flex;
+      gap:25px;
+      animation:popIn .7s ease forwards;
+    }
+
+    /* === LETTER BOXES === */
+    .letter-box{
+      position:relative;
+      text-align:center;
+      cursor:pointer;
+      transition:transform .6s ease;
+      animation:bob 3s infinite ease-in-out;
+    }
+
+    /* DELAY FOR EACH BOX */
+    .letter-box:nth-child(1){ animation-delay:.1s; }
+    .letter-box:nth-child(2){ animation-delay:.3s; }
+    .letter-box:nth-child(3){ animation-delay:.5s; }
+    .letter-box:nth-child(4){ animation-delay:.7s; }
+    .letter-box:nth-child(5){ animation-delay:.9s; }
+
+    /* LETTER STYLE */
+    .letter{
+      font-size:150px;
+      font-weight:900;
+      text-transform:uppercase;
+      color:transparent;
+      background-size:cover;
+      background-position:center;
+      -webkit-background-clip:text;
+      background-clip:text;
+      transition:all .5s ease;
+    }
+
+    /* CAPTION ABOVE */
+    .caption{
+      position:absolute;
+      top:-60px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(0,0,0,0.7);
+      color:#fff;
+      padding:6px 12px;
+      border-radius:8px;
+      white-space:nowrap;
+      opacity:0;
+      transition:.4s;
+      pointer-events:none;
+    }
+
+    /* EXPANDED IMAGE */
+    .expanded-image{
+      position:absolute;
+      top:0;
+      left:50%;
+      transform:translateX(-50%) scale(.5);
+      width:350px;
+      height:230px;
+      border-radius:20px;
+      overflow:hidden;
+      opacity:0;
+      transition:.5s ease;
+      box-shadow:0 10px 25px rgba(0,0,0,0.25);
+      z-index:-1;
+    }
+    .expanded-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* HOVER EFFECTS */
+    .letter-box:hover .caption{
+      opacity:1;
+      top:-80px;
+    }
+
+    .letter-box:hover .letter{
+      transform:scale(1.2);
+      opacity:0;
+    }
+
+    .letter-box:hover .expanded-image{
+      opacity:1;
+      transform:translateX(-50%) scale(1);
+      z-index:10;
+    }
+
+    .container:hover .letter-box{
+      transform:translateX(-80px);
+      opacity:.6;
+    }
+
+    .container:hover .letter-box:hover{
+      transform:scale(1.25) translateX(0);
+      opacity:1;
+      z-index:20;
+    }
+
+    /* SUBTITLE */
+    .m1{
+      margin-top:50px;
+      font-size:30px;
+      color:#db6714;
+      text-shadow:0 0 10px #000;
+      animation:popIn .9s ease;
+    }
+
+    /* INFO BOX */
+    .info-box{
+      margin-top:35px;
+      background:rgba(0,0,0,0.65);
+      padding:20px 30px;
+      border-radius:15px;
+      width:55%;
+      text-align:center;
+      font-size:20px;
+      color:white;
+      border:1px solid #000;
+      animation:popIn 1s ease;
+    }
+
+    .info-box h2{
+      color:#ff9800;
+      margin-bottom:10px;
+    }
+
+    /* FOOTER */
+    footer{
+      position:fixed;
+      bottom:0;
+      width:100%;
+      text-align:center;
+      background:rgba(30,0,0,0.58);
+      padding:12px;
+      color:white;
+      border-top:1px solid #ff9800;
+      animation:popIn 1.2s ease;
+    }
+
+    footer .social-links a{
+      font-size:26px;
+      margin:0 12px;
+      color:white;
+      transition:.3s;
+    }
+    footer .social-links a:hover{
+      color:#ff9800;
+      transform:scale(1.3);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- AUTO CAPTION -->
+  <div class="auto-caption" id="autoCaption"></div>
+
+  <!-- LETTER CONTAINER -->
+  <div class="container">
+
+    <div class="letter-box" onclick="openLink('Acedemics.html')">
+      <div class="letter" style="background-image:url('pass.jpg');">S</div>
+      <div class="caption">Skills And Academic Journey</div>
+      <div class="expanded-image"><img src="pass.jpg"></div>
+    </div>
+
+    <div class="letter-box" onclick="openLink('art.html')">
+      <div class="letter" style="background-image:url('WhatsApp Image 2025-10-29 at 17.22.43_41995bd7.jpg');">A</div>
+      <div class="caption">Artistic View</div>
+      <div class="expanded-image"><img src="WhatsApp Image 2025-10-29 at 17.22.43_41995bd7.jpg"></div>
+    </div>
+
+    <div class="letter-box" onclick="openLink('project.html')">
+      <div class="letter" style="background-image:url('pro.jpg');">R</div>
+      <div class="caption">Projects</div>
+      <div class="expanded-image"><img src="pro.jpg"></div>
+    </div>
+
+    <div class="letter-box" onclick="openLink('t1.html')">
+      <div class="letter" style="background-image:url('band.jpeg');">T</div>
+      <div class="caption">Travelled Spots</div>
+      <div class="expanded-image"><img src="band.jpeg"></div>
+    </div>
+
+    <div class="letter-box" onclick="openLink('sports.html')">
+      <div class="letter" style="background-image:url('sports.jpg');">H</div>
+      <div class="caption">Harmony</div>
+      <div class="expanded-image"><img src="sports.jpg"></div>
+    </div>
+
+  </div>
+
+  <!-- SUBTITLE -->
+  <div class="m1">Inspired Not Influenced!!!</div>
+
+  <!-- ABOUT BOX -->
+  <div class="info-box">
+    I am passionate about <b>Sports</b>, <b>Art</b>, <b>Painting</b>, <b>Coding</b>, and I believe in continuous
+    improvement in <b>Academics</b>.
+    Balancing creativity & logic is the core of my journey.
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>Email: <a href="mailto:sarthakgore1008@gmail.com" style="color:#ff9800">sarthakgore1008@gmail.com</a></div>
+    <div>Phone: <a href="tel:+919307090318" style="color:#ff9800">+91-9307090318</a></div>
+
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/sarthakgore72"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://github.com/sarth72"><i class="fa-brands fa-github"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="mailto:sarthakgore1008@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    function openLink(url){
+      window.open(url, '_blank');
+    }
+
+    /* AUTO CAPTION TEXT APPEAR */
+    const captions=[
+      "S → Skills And Academic Journey",
+      "A → Artistic View",
+      "R → Projects",
+      "T → Travelled Spots",
+      "H → Harmony"
+    ];
+    const captionBox=document.getElementById("autoCaption");
+    let index=0;
+
+    function showCaption(){
+      if(index>=captions.length) return;
+      captionBox.innerHTML=captions[index];
+      captionBox.style.opacity=1;
+
+      setTimeout(()=>captionBox.style.opacity=0,1200);
+      index++;
+      setTimeout(showCaption,1600);
+    }
+
+    setTimeout(showCaption,500);
+  </script>
+
+</body>
+</html>

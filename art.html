@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Art Portfolio</title>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+           background-image: url('b1.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+    }
+
+    .title {
+      margin-top: 40px;
+      font-size: 2.5rem;
+      color: #444;
+      letter-spacing: 1.5px;
+    }
+
+    .gallery {
+      column-count: 4;
+      column-gap: 15px;
+      padding: 30px;
+      margin-top:95px ;
+    }
+
+    .art {
+      position: relative;
+      margin-bottom: 15px;
+      break-inside: avoid;
+      cursor: pointer;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .art:hover {
+      transform: scale(1.05);
+    }
+
+    .art img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 140, 0, 0.85);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      opacity: 0;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      transition: opacity 0.4s ease;
+    }
+
+    .art:hover .overlay {
+      opacity: 1;
+    }
+
+    .back-button {
+      margin: 40px 0;
+    }
+
+    .back-button a {
+      text-decoration: none;
+      color: #fff;
+      background: #777;
+      padding: 12px 25px;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+      font-size: 16px;
+    }
+
+    .back-button a:hover {
+      background: #ffb347;
+    }
+
+    @media (max-width: 900px) {
+      .gallery {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery {
+        column-count: 1;
+      }
+    }
+       .top-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: rgba(0, 0, 0, 0.85);
+      border-bottom: 2px solid #ff9800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .top-header .logo {
+      font-size: 28px;
+      font-weight: 900;
+      color: #ff9800;
+      letter-spacing: 2px;
+    
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ff9800;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+    <header class="top-header">
+    <div class="logo">Sarthak Gore</div>
+
+    <nav class="nav-links">
+      <a href="new.html">Home</a>
+      <a href="Acedemics.html">Academics</a>
+      <a href="art.html">Art</a>
+      <a href="project.html">Projects</a>
+      <a href="t1.html">Travel</a>
+      <a href="sports.html">Sports</a>
+    </nav>
+  </header>
+
+  <div class="gallery">
+    <div class="art"><img src="art/a.jpg" alt="Art a1"><div class="overlay">Art A1</div></div>
+    <div class="art"><img src="art/a2.jpg" alt="Art a2"><div class="overlay">Art A2</div></div>
+    <div class="art"><img src="art/a3.jpg" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/i1 (2).webp" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/i1 (1).webp" alt="Art a3"><div class="overlay">Art A3</div></div>
+      
+    <div class="art"><img src="art/1735372615453-01.jpeg" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/1735373987539-01.jpeg" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/1753539308006.jpg" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/1753539308181.jpg" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/1753539308271.jpg" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/1753539308336.jpg" alt="Art a3"><div class="overlay">Art A3</div></div>
+    <div class="art"><img src="art/1753539309887.jpg" alt="Art a3"><div class="overlay">Art A3</div></div>
+
+
+
+    <div class="art"><img src="art/a4.jpg" alt="Art a4"><div class="overlay">Art A4</div></div>
+    <div class="art"><img src="art/a5.jpg" alt="Art a5"><div class="overlay">Art A5</div></div>
+    <div class="art"><img src="art/a6.jpg" alt="Art a6"><div class="overlay">Art A6</div></div>
+    <div class="art"><img src="art/w1.jpg" alt="Work w1"><div class="overlay">Work W1</div></div>
+    <div class="art"><img src="art/w2.jpg" alt="Work w2"><div class="overlay">Work W2</div></div>
+    <div class="art"><img src="art/w3.jpg" alt="Work w3"><div class="overlay">Work W3</div></div>
+    <div class="art"><img src="art/w4.jpg" alt="Work w4"><div class="overlay">Work W4</div></div>
+    <div class="art"><img src="art/w5.jpg" alt="Work w5"><div class="overlay">Work W5</div></div>
+    <div class="art"><img src="art/w6.jpg" alt="Work w6"><div class="overlay">Work W6</div></div>
+    <div class="art"><img src="art/w7.jpg" alt="Work w7"><div class="overlay">Work W7</div></div>
+    <div class="art"><img src="art/w8.jpg" alt="Work w8"><div class="overlay">Work W8</div></div>
+    <div class="art"><img src="art/w10.jpg" alt="Work w10"><div class="overlay">Work W10</div></div>
+    <div class="art"><img src="art/w11.jpg" alt="Work w11"><div class="overlay">Work W11</div></div>
+  </div>
+
+  <div class="back-button">
+    <a href="new.html">← Back to Home</a>
+  </div>
+
+</body>
+</html>
